@@ -1,0 +1,1422 @@
+<!doctype html>
+<html lang="ms" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matematik KV Sem 4 - Mission Think Like A Technician</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&amp;family=Exo+2:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --bg-primary: #0a1628;
+      --bg-secondary: #1a2744;
+      --accent-success: #00ff88;
+      --accent-warning: #ff6b6b;
+      --text-primary: #e8f4f8;
+    }
+    
+    * {
+      font-family: 'Exo 2', sans-serif;
+    }
+    
+    .font-title {
+      font-family: 'Orbitron', sans-serif;
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 136, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(0, 255, 136, 0.6); }
+    }
+    
+    @keyframes slide-up {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    
+    @keyframes star-spin {
+      from { transform: rotate(0deg) scale(0); }
+      to { transform: rotate(360deg) scale(1); }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .animate-slide-up {
+      animation: slide-up 0.5s ease-out forwards;
+    }
+    
+    .animate-shake {
+      animation: shake 0.3s ease-in-out;
+    }
+    
+    .animate-pulse-glow {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+    
+    .animate-star {
+      animation: star-spin 0.5s ease-out forwards;
+    }
+    
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-5px) scale(1.02);
+    }
+    
+    .progress-bar {
+      background: linear-gradient(90deg, #00ff88, #00cc6a);
+      transition: width 0.5s ease;
+    }
+    
+    .neon-border {
+      border: 2px solid #00ff88;
+      box-shadow: 0 0 10px rgba(0, 255, 136, 0.3), inset 0 0 10px rgba(0, 255, 136, 0.1);
+    }
+    
+    .glass-effect {
+      background: rgba(26, 39, 68, 0.8);
+      backdrop-filter: blur(10px);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #00ff88, #00cc6a);
+      color: #0a1628;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+    }
+    
+    .btn-secondary {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+    }
+    
+    .option-card {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .option-card:hover {
+      transform: scale(1.03);
+      border-color: #00ff88;
+    }
+    
+    .option-card.selected {
+      border-color: #00ff88;
+      background: rgba(0, 255, 136, 0.1);
+    }
+    
+    .option-card.correct {
+      border-color: #00ff88;
+      background: rgba(0, 255, 136, 0.2);
+    }
+    
+    .option-card.incorrect {
+      border-color: #ff6b6b;
+      background: rgba(255, 107, 107, 0.2);
+    }
+    
+    .matrix-cell {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #3b82f6;
+      background: rgba(59, 130, 246, 0.1);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    
+    .graph-container {
+      position: relative;
+      background: linear-gradient(to bottom, rgba(0, 255, 136, 0.05), transparent);
+    }
+    
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 12px 24px;
+      border-radius: 8px;
+      z-index: 1000;
+      animation: slide-up 0.3s ease-out;
+    }
+    
+    .toast-success {
+      background: rgba(0, 255, 136, 0.9);
+      color: #0a1628;
+    }
+    
+    .toast-error {
+      background: rgba(255, 107, 107, 0.9);
+      color: white;
+    }
+    
+    .drag-item {
+      cursor: grab;
+      user-select: none;
+    }
+    
+    .drag-item:active {
+      cursor: grabbing;
+    }
+    
+    .drop-zone {
+      min-height: 60px;
+      border: 2px dashed #3b82f6;
+      transition: all 0.3s ease;
+    }
+    
+    .drop-zone.drag-over {
+      border-color: #00ff88;
+      background: rgba(0, 255, 136, 0.1);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full bg-[#0a1628] text-[#e8f4f8] overflow-auto">
+  <div id="app" class="w-full min-h-full"><!-- Loading Screen -->
+   <div id="loading-screen" class="fixed inset-0 bg-[#0a1628] flex items-center justify-center z-50">
+    <div class="text-center">
+     <div class="text-6xl mb-4 animate-float">
+      🔧
+     </div>
+     <h1 class="font-title text-2xl text-[#00ff88]">Memuatkan...</h1>
+    </div>
+   </div><!-- Main Menu -->
+   <div id="main-menu" class="hidden min-h-full p-4 md:p-8">
+    <div class="max-w-4xl mx-auto"><!-- Header -->
+     <header class="text-center mb-8 animate-slide-up">
+      <div class="text-6xl mb-4 animate-float">
+       🛠️
+      </div>
+      <h1 id="main-title" class="font-title text-3xl md:text-4xl text-[#00ff88] mb-2">MISSION: THINK LIKE A TECHNICIAN</h1>
+      <p id="welcome-text" class="text-lg text-[#e8f4f8]/80">Selamat datang, Junior Technician!</p>
+      <p class="text-sm text-[#e8f4f8]/60 mt-2">Matematik Kolej Vokasional Semester 4</p>
+     </header><!-- Player Stats -->
+     <div id="player-stats" class="glass-effect rounded-xl p-4 mb-6 neon-border">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+       <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#00ff88] to-[#00cc6a] flex items-center justify-center text-2xl">
+         👷
+        </div>
+        <div>
+         <p class="text-sm text-[#e8f4f8]/60">Junior Technician</p>
+         <p id="player-name-display" class="font-bold text-[#00ff88]">-</p>
+        </div>
+       </div>
+       <div class="flex items-center gap-6">
+        <div class="text-center">
+         <p class="text-2xl font-bold text-yellow-400" id="total-stars">0</p>
+         <p class="text-xs text-[#e8f4f8]/60">⭐ Bintang</p>
+        </div>
+        <div class="text-center">
+         <p class="text-2xl font-bold text-[#00ff88]" id="missions-completed">0</p>
+         <p class="text-xs text-[#e8f4f8]/60">✅ Misi</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Name Input -->
+     <div id="name-input-section" class="glass-effect rounded-xl p-6 mb-6 neon-border">
+      <h2 class="font-title text-xl text-[#00ff88] mb-4">🎮 Daftar Nama Anda</h2>
+      <div class="flex flex-col sm:flex-row gap-3"><input type="text" id="player-name-input" placeholder="Masukkan nama anda..." class="flex-1 px-4 py-3 rounded-lg bg-[#0a1628] border-2 border-[#3b82f6] text-[#e8f4f8] focus:border-[#00ff88] focus:outline-none transition"> <button id="save-name-btn" class="btn-primary px-6 py-3 rounded-lg font-bold"> 💾 Simpan </button>
+      </div>
+     </div><!-- Mode Selection -->
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8"><button id="fun-mode-btn" class="glass-effect rounded-xl p-6 neon-border card-hover text-left">
+       <div class="text-4xl mb-3">
+        🎮
+       </div><h3 class="font-title text-xl text-[#00ff88] mb-2">FUN MODE</h3><p class="text-sm text-[#e8f4f8]/70">Interaktif, warna-warni, dengan bunyi dan animasi menarik!</p></button> <button id="exam-mode-btn" class="glass-effect rounded-xl p-6 border-2 border-[#3b82f6] card-hover text-left">
+       <div class="text-4xl mb-3">
+        📝
+       </div><h3 class="font-title text-xl text-[#3b82f6] mb-2">EXAM MODE</h3><p class="text-sm text-[#e8f4f8]/70">Format peperiksaan sebenar untuk latihan intensif.</p></button>
+     </div><!-- Topic Selection -->
+     <h2 class="font-title text-2xl text-center text-[#00ff88] mb-6">📚 PILIH MISI ANDA</h2>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8"><!-- Mission 1: Penaakulan Logik -->
+      <div class="glass-effect rounded-xl p-6 neon-border card-hover cursor-pointer mission-card" data-topic="logic">
+       <div class="text-4xl mb-3 text-center">
+        🧠
+       </div>
+       <h3 class="font-title text-lg text-[#00ff88] text-center mb-2">MISSION 1</h3>
+       <p class="text-center font-bold mb-2">Penaakulan Logik</p>
+       <p class="text-sm text-[#e8f4f8]/60 text-center mb-4">Kenal pasti bentuk hujah &amp; tentukan kesahan penaakulan</p>
+       <div class="flex justify-center gap-1" id="logic-stars"><span class="text-gray-500">☆</span> <span class="text-gray-500">☆</span> <span class="text-gray-500">☆</span>
+       </div>
+      </div><!-- Mission 2: Graf Gerakan -->
+      <div class="glass-effect rounded-xl p-6 neon-border card-hover cursor-pointer mission-card" data-topic="graph">
+       <div class="text-4xl mb-3 text-center">
+        📈
+       </div>
+       <h3 class="font-title text-lg text-[#00ff88] text-center mb-2">MISSION 2</h3>
+       <p class="text-center font-bold mb-2">Graf Gerakan</p>
+       <p class="text-sm text-[#e8f4f8]/60 text-center mb-4">Tafsir graf jarak-masa &amp; kaitkan dengan situasi sebenar</p>
+       <div class="flex justify-center gap-1" id="graph-stars"><span class="text-gray-500">☆</span> <span class="text-gray-500">☆</span> <span class="text-gray-500">☆</span>
+       </div>
+      </div><!-- Mission 3: Matriks -->
+      <div class="glass-effect rounded-xl p-6 neon-border card-hover cursor-pointer mission-card" data-topic="matrix">
+       <div class="text-4xl mb-3 text-center">
+        🔢
+       </div>
+       <h3 class="font-title text-lg text-[#00ff88] text-center mb-2">MISSION 3</h3>
+       <p class="text-center font-bold mb-2">Matriks</p>
+       <p class="text-sm text-[#e8f4f8]/60 text-center mb-4">Operasi matriks dalam konteks vokasional</p>
+       <div class="flex justify-center gap-1" id="matrix-stars"><span class="text-gray-500">☆</span> <span class="text-gray-500">☆</span> <span class="text-gray-500">☆</span>
+       </div>
+      </div>
+     </div><!-- Progress History -->
+     <div class="glass-effect rounded-xl p-6 neon-border">
+      <h3 class="font-title text-lg text-[#00ff88] mb-4">📊 Sejarah Pembelajaran</h3>
+      <div id="history-list" class="space-y-2 max-h-48 overflow-y-auto">
+       <p class="text-[#e8f4f8]/60 text-center py-4">Tiada rekod lagi. Mulakan misi pertama anda!</p>
+      </div>
+     </div>
+    </div>
+   </div><!-- Game Screen -->
+   <div id="game-screen" class="hidden min-h-full p-4 md:p-8">
+    <div class="max-w-4xl mx-auto"><!-- Game Header -->
+     <div class="flex flex-wrap items-center justify-between gap-4 mb-6"><button id="back-to-menu" class="flex items-center gap-2 text-[#e8f4f8]/70 hover:text-[#00ff88] transition"> <span>←</span> Kembali </button>
+      <div class="flex items-center gap-4"><span id="current-mode-badge" class="px-3 py-1 rounded-full text-sm font-bold bg-[#00ff88] text-[#0a1628]">FUN MODE</span> <span id="level-indicator" class="font-title text-[#00ff88]">Level 1/4</span>
+      </div>
+     </div><!-- Progress Bar -->
+     <div class="w-full h-3 bg-[#1a2744] rounded-full mb-6 overflow-hidden">
+      <div id="progress-bar" class="progress-bar h-full rounded-full" style="width: 0%"></div>
+     </div><!-- Mission Title -->
+     <div class="text-center mb-6">
+      <h2 id="mission-title" class="font-title text-2xl text-[#00ff88] mb-2">MISSION 1: PENAAKULAN LOGIK</h2>
+      <p id="level-title" class="text-[#e8f4f8]/70">🔓 Level 1 - Unlock Konsep</p>
+     </div><!-- Teacher Script Box -->
+     <div id="teacher-script" class="glass-effect rounded-xl p-4 mb-6 border-l-4 border-[#00ff88]">
+      <div class="flex items-start gap-3"><span class="text-2xl">👨‍🏫</span>
+       <p id="script-text" class="text-[#e8f4f8]/90 italic">"Bayangkan mesin di bengkel tak berfungsi. Keputusan salah sebab logik salah boleh rosakkan operasi."</p>
+      </div>
+     </div><!-- Question Container -->
+     <div id="question-container" class="glass-effect rounded-xl p-6 neon-border mb-6"><!-- Question content will be dynamically inserted -->
+     </div><!-- Feedback Area -->
+     <div id="feedback-area" class="hidden glass-effect rounded-xl p-6 mb-6"><!-- Feedback content -->
+     </div><!-- Action Buttons -->
+     <div class="flex flex-wrap justify-center gap-4"><button id="check-answer-btn" class="btn-primary px-8 py-3 rounded-lg font-bold text-lg"> ✓ Semak Jawapan </button> <button id="next-level-btn" class="hidden btn-secondary px-8 py-3 rounded-lg font-bold text-lg"> Seterusnya → </button> <button id="retry-btn" class="hidden btn-primary px-8 py-3 rounded-lg font-bold text-lg"> 🔄 Cuba Lagi </button>
+     </div>
+    </div>
+   </div><!-- Results Screen -->
+   <div id="results-screen" class="hidden min-h-full p-4 md:p-8 flex items-center justify-center">
+    <div class="max-w-lg mx-auto text-center glass-effect rounded-2xl p-8 neon-border">
+     <div class="text-6xl mb-4" id="result-emoji">
+      🎉
+     </div>
+     <h2 class="font-title text-3xl text-[#00ff88] mb-4" id="result-title">MISI SELESAI!</h2>
+     <p class="text-xl mb-6" id="result-message">Tahniah! Anda telah menyelesaikan misi dengan cemerlang!</p>
+     <div class="flex justify-center gap-2 mb-6" id="result-stars"><span class="text-4xl animate-star" style="animation-delay: 0.1s">⭐</span> <span class="text-4xl animate-star" style="animation-delay: 0.2s">⭐</span> <span class="text-4xl animate-star" style="animation-delay: 0.3s">⭐</span>
+     </div>
+     <div class="grid grid-cols-2 gap-4 mb-6">
+      <div class="bg-[#0a1628] rounded-lg p-4">
+       <p class="text-3xl font-bold text-[#00ff88]" id="final-score">0</p>
+       <p class="text-sm text-[#e8f4f8]/60">Markah</p>
+      </div>
+      <div class="bg-[#0a1628] rounded-lg p-4">
+       <p class="text-3xl font-bold text-yellow-400" id="earned-stars">3</p>
+       <p class="text-sm text-[#e8f4f8]/60">Bintang</p>
+      </div>
+     </div>
+     <div class="space-y-3"><button id="play-again-btn" class="w-full btn-primary px-6 py-3 rounded-lg font-bold"> 🔄 Main Semula </button> <button id="return-menu-btn" class="w-full btn-secondary px-6 py-3 rounded-lg font-bold"> 🏠 Kembali ke Menu </button>
+     </div>
+    </div>
+   </div><!-- Toast Container -->
+   <div id="toast-container"></div><!-- Footer -->
+   <footer class="text-center py-6 text-[#e8f4f8]/50 text-sm">
+    <p>Aplikasi ini dihasilkan oleh <strong class="text-[#00ff88]">Cikgu Anisah Farihah Mustapha</strong></p>
+    <p>Kolej Vokasional Kajang</p>
+   </footer>
+  </div>
+  <script>
+    // ==================== CONFIG & STATE ====================
+    const defaultConfig = {
+      app_title: "MISSION: THINK LIKE A TECHNICIAN",
+      welcome_message: "Selamat datang, Junior Technician!",
+      primary_color: "#00ff88",
+      secondary_color: "#1a2744",
+      text_color: "#e8f4f8",
+      accent_color: "#3b82f6",
+      bg_color: "#0a1628"
+    };
+    
+    let config = { ...defaultConfig };
+    let playerData = [];
+    let currentPlayer = null;
+    let currentMode = 'fun';
+    let currentTopic = null;
+    let currentLevel = 0;
+    let score = 0;
+    let selectedAnswer = null;
+    let isLoading = false;
+    
+    // ==================== GAME DATA ====================
+    const gameData = {
+      logic: {
+        title: "MISSION 1: PENAAKULAN LOGIK",
+        icon: "🧠",
+        teacherScript: "Bayangkan mesin di bengkel tak berfungsi. Keputusan salah sebab logik salah boleh rosakkan operasi.",
+        levels: [
+          {
+            title: "🔓 Level 1 - Unlock Konsep",
+            instruction: "Baca pernyataan berikut dan tentukan kesimpulan yang betul.",
+            funContent: {
+              premise1: "Jika mesin A berfungsi, maka lampu menyala.",
+              premise2: "Mesin A berfungsi.",
+              question: "Adakah lampu menyala?",
+              options: [
+                { id: "A", text: "BENAR - Lampu menyala", correct: true },
+                { id: "B", text: "PALSU - Lampu tidak menyala", correct: false }
+              ],
+              hint: "Gunakan Modus Ponens: Jika P → Q dan P benar, maka Q benar.",
+              explanation: "Menggunakan Modus Ponens: Jika mesin A berfungsi (P), maka lampu menyala (Q). Diberi mesin A berfungsi (P benar), jadi lampu menyala (Q benar)."
+            },
+            examContent: {
+              question: "Tentukan kesimpulan yang betul daripada pernyataan berikut:\n\nPremis 1: Jika mesin A berfungsi, maka lampu menyala.\nPremis 2: Mesin A berfungsi.\n\nKesimpulan yang betul ialah:",
+              options: [
+                { id: "A", text: "Lampu menyala", correct: true },
+                { id: "B", text: "Lampu tidak menyala", correct: false },
+                { id: "C", text: "Mesin A tidak berfungsi", correct: false },
+                { id: "D", text: "Tidak dapat ditentukan", correct: false }
+              ],
+              explanation: "Ini adalah contoh Modus Ponens. Jika P → Q dan P benar, maka Q benar."
+            }
+          },
+          {
+            title: "⚙️ Level 2 - Mission Task",
+            instruction: "Analisis situasi bengkel berikut dan pilih kesimpulan yang paling logik.",
+            funContent: {
+              premise1: "Jika suis utama ON dan fius tidak rosak, mesin boleh dihidupkan.",
+              premise2: "Suis utama ON.",
+              premise3: "Mesin tidak boleh dihidupkan.",
+              question: "Apakah kesimpulan paling logik?",
+              options: [
+                { id: "A", text: "🔧 Fius rosak", correct: true },
+                { id: "B", text: "🔧 Mesin lama", correct: false },
+                { id: "C", text: "🔧 Suis rosak", correct: false }
+              ],
+              hint: "Gunakan Modus Tollens: Jika P → Q dan Q palsu, maka P palsu.",
+              explanation: "Menggunakan Modus Tollens: Mesin tidak boleh dihidupkan (Q palsu). Suis ON (separuh syarat dipenuhi). Jadi, syarat lain (fius tidak rosak) mestilah palsu. Kesimpulan: Fius rosak."
+            },
+            examContent: {
+              question: "Berdasarkan pernyataan berikut:\n\nPremis 1: Jika suis utama ON dan fius tidak rosak, mesin boleh dihidupkan.\nPremis 2: Suis utama ON.\nPremis 3: Mesin tidak boleh dihidupkan.\n\nNyatakan kesimpulan logik yang betul:",
+              options: [
+                { id: "A", text: "Fius rosak", correct: true },
+                { id: "B", text: "Suis utama tidak berfungsi", correct: false },
+                { id: "C", text: "Mesin sudah lama", correct: false },
+                { id: "D", text: "Tiada masalah", correct: false }
+              ],
+              explanation: "Aplikasi Modus Tollens dengan premis berganda. Jika kedua-dua syarat diperlukan dan satu sudah dipenuhi, maka syarat lain mestilah tidak dipenuhi."
+            }
+          },
+          {
+            title: "🧠 Level 3 - Reasoning Check",
+            instruction: "Susun ayat-ayat berikut mengikut urutan yang betul untuk membentuk hujah logik yang sah.",
+            funContent: {
+              type: "ordering",
+              items: [
+                { id: 1, text: "Jika hujan turun, jalan akan basah.", order: 1 },
+                { id: 2, text: "Hujan turun.", order: 2 },
+                { id: 3, text: "Jadi, jalan basah.", order: 3 }
+              ],
+              question: "Susun mengikut urutan: Premis 1 → Premis 2 → Kesimpulan",
+              explanation: "Urutan yang betul: Premis 1 (Jika P maka Q) → Premis 2 (P) → Kesimpulan (Q)"
+            },
+            examContent: {
+              question: "Susun pernyataan berikut mengikut urutan hujah logik yang betul:\n\ni. Jadi, jalan basah.\nii. Jika hujan turun, jalan akan basah.\niii. Hujan turun.\n\nUrutan yang betul ialah:",
+              options: [
+                { id: "A", text: "ii, iii, i", correct: true },
+                { id: "B", text: "i, ii, iii", correct: false },
+                { id: "C", text: "iii, ii, i", correct: false },
+                { id: "D", text: "ii, i, iii", correct: false }
+              ],
+              explanation: "Hujah logik bermula dengan premis umum (Jika-Maka), diikuti premis khusus, dan berakhir dengan kesimpulan."
+            }
+          },
+          {
+            title: "👑 Boss Level - KBAT",
+            instruction: "Analisis pernyataan berikut dan tentukan kesahihannya.",
+            funContent: {
+              premise1: "Jika sensor rosak, sistem akan berbunyi.",
+              premise2: "Sistem berbunyi.",
+              statement: '"Sensor pasti rosak"',
+              question: "Adakah pernyataan ini SAH atau TIDAK SAH?",
+              options: [
+                { id: "A", text: "❌ TIDAK SAH - Ada kemungkinan lain", correct: true },
+                { id: "B", text: "✓ SAH - Sensor memang rosak", correct: false }
+              ],
+              hint: "Berhati-hati! Ini mungkin kesalahan logik 'Affirming the Consequent'.",
+              explanation: "TIDAK SAH! Ini adalah kesalahan logik 'Affirming the Consequent'. Sistem mungkin berbunyi disebabkan faktor lain (contoh: penggera kebakaran, kuasa tidak stabil). Kita tidak boleh simpulkan sensor pasti rosak hanya kerana sistem berbunyi."
+            },
+            examContent: {
+              question: "Diberi:\nPremis 1: Jika sensor rosak, sistem akan berbunyi.\nPremis 2: Sistem berbunyi.\n\nPernyataan: \"Sensor pasti rosak\"\n\nAdakah pernyataan ini sah? Berikan justifikasi.",
+              options: [
+                { id: "A", text: "Tidak sah - Kesalahan 'Affirming the Consequent'", correct: true },
+                { id: "B", text: "Sah - Mengikut Modus Ponens", correct: false },
+                { id: "C", text: "Sah - Mengikut Modus Tollens", correct: false },
+                { id: "D", text: "Tidak dapat ditentukan", correct: false }
+              ],
+              explanation: "Tidak sah kerana ini adalah kesalahan logik 'Affirming the Consequent'. Sistem berbunyi mungkin disebabkan oleh faktor lain selain sensor rosak."
+            }
+          }
+        ]
+      },
+      graph: {
+        title: "MISSION 2: GRAF GERAKAN",
+        icon: "📈",
+        teacherScript: "Graf ni bukan lukisan cantik — dia cerita pergerakan mesin.",
+        levels: [
+          {
+            title: "🔓 Level 1 - Kenal Graf",
+            instruction: "Perhatikan graf jarak-masa berikut dan jawab soalan.",
+            funContent: {
+              graphType: "distance-time",
+              graphData: [
+                { time: 0, distance: 0 },
+                { time: 2, distance: 20 },
+                { time: 5, distance: 20 },
+                { time: 8, distance: 50 }
+              ],
+              question: "Pada selang masa manakah objek BERHENTI?",
+              options: [
+                { id: "A", text: "0s - 2s", correct: false },
+                { id: "B", text: "2s - 5s (garis mendatar)", correct: true },
+                { id: "C", text: "5s - 8s", correct: false }
+              ],
+              hint: "Perhatikan kecerunan graf, bukan tinggi graf. Garis mendatar = tiada pergerakan.",
+              explanation: "Objek berhenti pada 2s-5s kerana garis graf mendatar (kecerunan = 0). Ini bermakna tiada perubahan jarak dalam tempoh tersebut."
+            },
+            examContent: {
+              question: "Berdasarkan graf jarak-masa, nyatakan selang masa objek tidak bergerak.\n\n[Graf menunjukkan: 0-2s (naik), 2-5s (mendatar), 5-8s (naik)]",
+              options: [
+                { id: "A", text: "0s hingga 2s", correct: false },
+                { id: "B", text: "2s hingga 5s", correct: true },
+                { id: "C", text: "5s hingga 8s", correct: false },
+                { id: "D", text: "Objek sentiasa bergerak", correct: false }
+              ],
+              explanation: "Garis mendatar pada graf jarak-masa menunjukkan objek tidak bergerak (halaju = 0)."
+            }
+          },
+          {
+            title: "⚙️ Level 2 - Mission Analisis",
+            instruction: "Analisis graf gerakan berikut dan nyatakan jenis gerakan.",
+            funContent: {
+              graphType: "analysis",
+              segments: [
+                { time: "0-5s", description: "Garisan condong naik", type: "Bergerak dengan halaju seragam" },
+                { time: "5-8s", description: "Garisan mendatar", type: "Objek berhenti" }
+              ],
+              question: "Apakah keadaan objek pada 5-8s?",
+              options: [
+                { id: "A", text: "🏃 Bergerak laju", correct: false },
+                { id: "B", text: "⏸️ Berhenti/Pegun", correct: true },
+                { id: "C", text: "🔙 Bergerak ke belakang", correct: false }
+              ],
+              hint: "Garis mendatar = jarak tidak berubah = objek tidak bergerak.",
+              explanation: "Pada 5-8s, garis mendatar menunjukkan jarak tidak berubah. Ini bermakna objek dalam keadaan pegun atau berhenti."
+            },
+            examContent: {
+              question: "Diberi graf jarak-masa:\n- 0-5s: garisan condong naik\n- 5-8s: garisan mendatar\n\nNyatakan:\na) Jenis gerakan pada 0-5s\nb) Keadaan objek pada 5-8s",
+              options: [
+                { id: "A", text: "a) Halaju seragam, b) Berhenti", correct: true },
+                { id: "B", text: "a) Pecutan, b) Nyahpecutan", correct: false },
+                { id: "C", text: "a) Berhenti, b) Halaju seragam", correct: false },
+                { id: "D", text: "a) Nyahpecutan, b) Pecutan", correct: false }
+              ],
+              explanation: "Garisan condong = bergerak dengan halaju seragam. Garisan mendatar = objek berhenti."
+            }
+          },
+          {
+            title: "🧠 Level 3 - Checkpoint",
+            instruction: "Quick Quiz: Uji kefahaman anda tentang graf gerakan.",
+            funContent: {
+              question: "Kecerunan graf jarak-masa mewakili apa?",
+              options: [
+                { id: "A", text: "⚡ Pecutan", correct: false },
+                { id: "B", text: "🏎️ Halaju/Laju", correct: true },
+                { id: "C", text: "⏱️ Masa", correct: false }
+              ],
+              hint: "Kecerunan = perubahan jarak ÷ perubahan masa",
+              explanation: "Kecerunan graf jarak-masa = Δjarak/Δmasa = halaju. Semakin curam kecerunan, semakin laju objek bergerak."
+            },
+            examContent: {
+              question: "Kecerunan graf jarak-masa mewakili:",
+              options: [
+                { id: "A", text: "Pecutan", correct: false },
+                { id: "B", text: "Halaju", correct: true },
+                { id: "C", text: "Masa", correct: false },
+                { id: "D", text: "Jarak", correct: false }
+              ],
+              explanation: "Kecerunan graf jarak-masa adalah kadar perubahan jarak terhadap masa, iaitu halaju."
+            }
+          },
+          {
+            title: "👑 Boss Level - Interpretasi Dunia Sebenar",
+            instruction: "Aplikasikan pengetahuan anda dalam situasi sebenar.",
+            funContent: {
+              scenario: "Forklift bergerak 20m dalam 10s, berhenti 5s, kemudian bergerak 30m dalam 10s.",
+              question: "Berapakah jumlah jarak yang dilalui?",
+              options: [
+                { id: "A", text: "20m", correct: false },
+                { id: "B", text: "30m", correct: false },
+                { id: "C", text: "50m", correct: true }
+              ],
+              graphDescription: "Graf: Naik dari (0,0) ke (10,20), mendatar dari (10,20) ke (15,20), naik dari (15,20) ke (25,50)",
+              hint: "Jumlahkan semua jarak: 20m + 0m + 30m",
+              explanation: "Jumlah jarak = 20m + 0m (berhenti) + 30m = 50m. Graf menunjukkan tiga fasa: bergerak, berhenti, bergerak semula."
+            },
+            examContent: {
+              question: "Forklift bergerak 20m dalam 10s, berhenti 5s, kemudian bergerak 30m dalam 10s.\n\na) Lukiskan lakaran graf jarak-masa.\nb) Hitungkan jumlah jarak yang dilalui.",
+              options: [
+                { id: "A", text: "50m - Graf dengan 3 segmen", correct: true },
+                { id: "B", text: "20m - Graf dengan 1 segmen", correct: false },
+                { id: "C", text: "30m - Graf dengan 2 segmen", correct: false },
+                { id: "D", text: "60m - Graf lurus", correct: false }
+              ],
+              explanation: "Jumlah jarak = 20m + 30m = 50m. Graf mempunyai 3 segmen: naik (20m), mendatar (berhenti), naik (30m)."
+            }
+          }
+        ]
+      },
+      matrix: {
+        title: "MISSION 3: MATRIKS",
+        icon: "🔢",
+        teacherScript: "Matriks = data stor. Salah kira, stok jadi salah.",
+        levels: [
+          {
+            title: "🔓 Level 1 - Kenal Matriks",
+            instruction: "Kenal pasti elemen dalam matriks berikut.",
+            funContent: {
+              matrix: [[2, 3], [1, 4]],
+              question: "Apakah elemen pada baris 1, lajur 2?",
+              options: [
+                { id: "A", text: "2", correct: false },
+                { id: "B", text: "3", correct: true },
+                { id: "C", text: "1", correct: false },
+                { id: "D", text: "4", correct: false }
+              ],
+              hint: "Baris = mendatar, Lajur = menegak. Baris 1 Lajur 2 = sudut kanan atas.",
+              explanation: "Matriks A = [2 3; 1 4]. Elemen pada baris 1, lajur 2 ialah 3."
+            },
+            examContent: {
+              question: "Diberi matriks A = [2 3; 1 4]\n\nApakah nilai elemen a₁₂?",
+              options: [
+                { id: "A", text: "2", correct: false },
+                { id: "B", text: "3", correct: true },
+                { id: "C", text: "1", correct: false },
+                { id: "D", text: "4", correct: false }
+              ],
+              explanation: "a₁₂ merujuk kepada elemen pada baris 1, lajur 2, iaitu 3."
+            }
+          },
+          {
+            title: "⚙️ Level 2 - Operasi Matriks",
+            instruction: "Lakukan operasi penambahan matriks.",
+            funContent: {
+              matrixA: [[1, 2], [3, 4]],
+              matrixB: [[5, 6], [7, 8]],
+              operation: "+",
+              question: "A + B = ?",
+              options: [
+                { id: "A", text: "[[6, 8], [10, 12]]", correct: true },
+                { id: "B", text: "[[4, 4], [4, 4]]", correct: false },
+                { id: "C", text: "[[5, 12], [21, 32]]", correct: false }
+              ],
+              hint: "Tambah elemen yang sepadan: (1+5), (2+6), (3+7), (4+8)",
+              explanation: "A + B = [1+5, 2+6; 3+7, 4+8] = [6, 8; 10, 12]"
+            },
+            examContent: {
+              question: "Diberi A = [1 2; 3 4] dan B = [5 6; 7 8]\n\nHitungkan A + B.",
+              options: [
+                { id: "A", text: "[6 8; 10 12]", correct: true },
+                { id: "B", text: "[4 4; 4 4]", correct: false },
+                { id: "C", text: "[5 12; 21 32]", correct: false },
+                { id: "D", text: "[6 6; 10 10]", correct: false }
+              ],
+              explanation: "Penambahan matriks: tambah elemen yang sepadan."
+            }
+          },
+          {
+            title: "🧠 Level 3 - Aplikasi Vokasional",
+            instruction: "Gunakan matriks untuk menyelesaikan masalah inventori.",
+            funContent: {
+              scenario: "Stok alat:\nMinggu 1: [Skru: 100, Nat: 50]\nMinggu 2: [Skru: 150, Nat: 75]",
+              question: "Berapakah jumlah stok untuk kedua-dua minggu?",
+              options: [
+                { id: "A", text: "[Skru: 250, Nat: 125]", correct: true },
+                { id: "B", text: "[Skru: 50, Nat: 25]", correct: false },
+                { id: "C", text: "[Skru: 200, Nat: 100]", correct: false }
+              ],
+              hint: "Jumlahkan stok setiap item: Skru (100+150), Nat (50+75)",
+              explanation: "Jumlah stok = [100+150, 50+75] = [250, 125]. Matriks memudahkan pengurusan inventori!"
+            },
+            examContent: {
+              question: "Inventori alat bengkel:\nMinggu 1: Skru = 100, Nat = 50\nMinggu 2: Skru = 150, Nat = 75\n\nGunakan operasi matriks untuk mencari jumlah inventori.",
+              options: [
+                { id: "A", text: "[250, 125]", correct: true },
+                { id: "B", text: "[50, 25]", correct: false },
+                { id: "C", text: "[15000, 3750]", correct: false },
+                { id: "D", text: "[100, 50]", correct: false }
+              ],
+              explanation: "Penambahan matriks: [100, 50] + [150, 75] = [250, 125]"
+            }
+          },
+          {
+            title: "👑 Boss Level - Pendaraban Skalar",
+            instruction: "Selesaikan masalah pendaraban skalar matriks.",
+            funContent: {
+              scenario: "Pesanan alat perlu digandakan 3 kali.\nPesanan asal: [Skru: 20, Nat: 15, Bolt: 10]",
+              matrix: [[20, 15, 10]],
+              scalar: 3,
+              question: "Berapakah pesanan baharu?",
+              options: [
+                { id: "A", text: "[Skru: 60, Nat: 45, Bolt: 30]", correct: true },
+                { id: "B", text: "[Skru: 23, Nat: 18, Bolt: 13]", correct: false },
+                { id: "C", text: "[Skru: 40, Nat: 30, Bolt: 20]", correct: false }
+              ],
+              hint: "Pendaraban skalar: setiap elemen × 3",
+              explanation: "3 × [20, 15, 10] = [60, 45, 30]. Setiap elemen didarab dengan skalar 3."
+            },
+            examContent: {
+              question: "Pesanan alat perlu digandakan 3 kali.\nMatriks pesanan asal = [20 15 10]\n\nHitungkan 3 × [20 15 10].",
+              options: [
+                { id: "A", text: "[60 45 30]", correct: true },
+                { id: "B", text: "[23 18 13]", correct: false },
+                { id: "C", text: "[6.67 5 3.33]", correct: false },
+                { id: "D", text: "[20 15 10]", correct: false }
+              ],
+              explanation: "Pendaraban skalar: setiap elemen dalam matriks didarab dengan skalar."
+            }
+          }
+        ]
+      }
+    };
+    
+    // ==================== SOUND EFFECTS ====================
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    
+    function playSound(type) {
+      const oscillator = audioContext.createOscillator();
+      const gainNode = audioContext.createGain();
+      
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+      
+      switch(type) {
+        case 'correct':
+          // Success chime - ascending notes
+          oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime);
+          oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1);
+          oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2);
+          gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+          oscillator.start(audioContext.currentTime);
+          oscillator.stop(audioContext.currentTime + 0.4);
+          break;
+          
+        case 'incorrect':
+          // Error buzz - low descending tone
+          oscillator.frequency.setValueAtTime(200, audioContext.currentTime);
+          oscillator.frequency.setValueAtTime(150, audioContext.currentTime + 0.1);
+          gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+          oscillator.start(audioContext.currentTime);
+          oscillator.stop(audioContext.currentTime + 0.3);
+          break;
+          
+        case 'click':
+          // Button click - short beep
+          oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+          gainNode.gain.setValueAtTime(0.15, audioContext.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.08);
+          oscillator.start(audioContext.currentTime);
+          oscillator.stop(audioContext.currentTime + 0.08);
+          break;
+          
+        case 'select':
+          // Option selection - soft beep
+          oscillator.frequency.setValueAtTime(600, audioContext.currentTime);
+          gainNode.gain.setValueAtTime(0.12, audioContext.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+          oscillator.start(audioContext.currentTime);
+          oscillator.stop(audioContext.currentTime + 0.1);
+          break;
+          
+        case 'mission':
+          // Mission start - power up sound
+          oscillator.frequency.setValueAtTime(300, audioContext.currentTime);
+          oscillator.frequency.exponentialRampToValueAtTime(600, audioContext.currentTime + 0.2);
+          gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+          oscillator.start(audioContext.currentTime);
+          oscillator.stop(audioContext.currentTime + 0.3);
+          break;
+          
+        case 'welcome':
+          // Welcome sound - friendly ascending melody
+          oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime);
+          oscillator.frequency.setValueAtTime(587.33, audioContext.currentTime + 0.1);
+          oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.2);
+          oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.3);
+          gainNode.gain.setValueAtTime(0.25, audioContext.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+          oscillator.start(audioContext.currentTime);
+          oscillator.stop(audioContext.currentTime + 0.5);
+          break;
+          
+        case 'mode':
+          // Mode selection - double beep
+          oscillator.frequency.setValueAtTime(700, audioContext.currentTime);
+          oscillator.frequency.setValueAtTime(700, audioContext.currentTime + 0.15);
+          gainNode.gain.setValueAtTime(0.15, audioContext.currentTime);
+          gainNode.gain.setValueAtTime(0, audioContext.currentTime + 0.08);
+          gainNode.gain.setValueAtTime(0.15, audioContext.currentTime + 0.15);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.25);
+          oscillator.start(audioContext.currentTime);
+          oscillator.stop(audioContext.currentTime + 0.25);
+          break;
+          
+        case 'next':
+          // Next level - upward swoop
+          oscillator.frequency.setValueAtTime(400, audioContext.currentTime);
+          oscillator.frequency.exponentialRampToValueAtTime(800, audioContext.currentTime + 0.15);
+          gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+          oscillator.start(audioContext.currentTime);
+          oscillator.stop(audioContext.currentTime + 0.2);
+          break;
+          
+        case 'back':
+          // Back button - downward tone
+          oscillator.frequency.setValueAtTime(600, audioContext.currentTime);
+          oscillator.frequency.exponentialRampToValueAtTime(300, audioContext.currentTime + 0.1);
+          gainNode.gain.setValueAtTime(0.15, audioContext.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.15);
+          oscillator.start(audioContext.currentTime);
+          oscillator.stop(audioContext.currentTime + 0.15);
+          break;
+          
+        case 'complete':
+          // Mission complete - victory fanfare
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((freq, i) => {
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+            osc.frequency.setValueAtTime(freq, audioContext.currentTime + i * 0.1);
+            gain.gain.setValueAtTime(0.2, audioContext.currentTime + i * 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + i * 0.1 + 0.3);
+            osc.start(audioContext.currentTime + i * 0.1);
+            osc.stop(audioContext.currentTime + i * 0.1 + 0.3);
+          });
+          return;
+      }
+    }
+    
+    // ==================== UTILITY FUNCTIONS ====================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.remove();
+      }, 3000);
+    }
+    
+    function showScreen(screenId) {
+      document.querySelectorAll('#main-menu, #game-screen, #results-screen').forEach(el => {
+        el.classList.add('hidden');
+      });
+      document.getElementById(screenId).classList.remove('hidden');
+    }
+    
+    function updateProgress() {
+      const progress = ((currentLevel + 1) / 4) * 100;
+      document.getElementById('progress-bar').style.width = `${progress}%`;
+      document.getElementById('level-indicator').textContent = `Level ${currentLevel + 1}/4`;
+    }
+    
+    function calculateStars(totalScore) {
+      if (totalScore >= 90) return 3;
+      if (totalScore >= 70) return 2;
+      if (totalScore >= 50) return 1;
+      return 0;
+    }
+    
+    // ==================== DATA HANDLING ====================
+    const dataHandler = {
+      onDataChanged(data) {
+        playerData = data;
+        updatePlayerStats();
+        updateHistoryList();
+        updateMissionStars();
+      }
+    };
+    
+    function updatePlayerStats() {
+      const playerRecords = playerData.filter(r => r.student_name === currentPlayer);
+      const totalStars = playerRecords.reduce((sum, r) => sum + (r.total_stars || 0), 0);
+      const completedMissions = new Set(playerRecords.map(r => r.topic)).size;
+      
+      document.getElementById('total-stars').textContent = totalStars;
+      document.getElementById('missions-completed').textContent = completedMissions;
+      document.getElementById('player-name-display').textContent = currentPlayer || '-';
+    }
+    
+    function updateHistoryList() {
+      const historyList = document.getElementById('history-list');
+      const playerRecords = playerData.filter(r => r.student_name === currentPlayer).slice(-10);
+      
+      if (playerRecords.length === 0) {
+        historyList.innerHTML = '<p class="text-[#e8f4f8]/60 text-center py-4">Tiada rekod lagi. Mulakan misi pertama anda!</p>';
+        return;
+      }
+      
+      historyList.innerHTML = playerRecords.map(record => {
+        const topicNames = { logic: 'Penaakulan Logik', graph: 'Graf Gerakan', matrix: 'Matriks' };
+        const date = new Date(record.completed_at).toLocaleDateString('ms-MY');
+        return `
+          <div class="flex items-center justify-between bg-[#0a1628] rounded-lg p-3">
+            <div>
+              <p class="font-bold text-sm">${topicNames[record.topic] || record.topic}</p>
+              <p class="text-xs text-[#e8f4f8]/60">${date} • ${record.mode === 'fun' ? '🎮 Fun' : '📝 Exam'}</p>
+            </div>
+            <div class="text-right">
+              <p class="text-[#00ff88] font-bold">${record.score}%</p>
+              <p class="text-yellow-400">${'⭐'.repeat(record.total_stars)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function updateMissionStars() {
+      ['logic', 'graph', 'matrix'].forEach(topic => {
+        const topicRecords = playerData.filter(r => r.student_name === currentPlayer && r.topic === topic);
+        const maxStars = topicRecords.length > 0 ? Math.max(...topicRecords.map(r => r.total_stars || 0)) : 0;
+        
+        const starsContainer = document.getElementById(`${topic}-stars`);
+        if (starsContainer) {
+          starsContainer.innerHTML = [1, 2, 3].map(i => 
+            `<span class="${i <= maxStars ? 'text-yellow-400' : 'text-gray-500'}">${i <= maxStars ? '⭐' : '☆'}</span>`
+          ).join('');
+        }
+      });
+    }
+    
+    async function saveProgress(topicName, earnedStars) {
+      if (!currentPlayer || isLoading) return;
+      
+      if (playerData.length >= 999) {
+        showToast('Had maksimum rekod telah dicapai!', 'error');
+        return;
+      }
+      
+      isLoading = true;
+      
+      const record = {
+        student_name: currentPlayer,
+        topic: topicName,
+        level: currentLevel + 1,
+        score: score,
+        mode: currentMode,
+        completed_at: new Date().toISOString(),
+        total_stars: earnedStars
+      };
+      
+      const result = await window.dataSdk.create(record);
+      
+      if (result.isError) {
+        showToast('Gagal menyimpan rekod.', 'error');
+      }
+      
+      isLoading = false;
+    }
+    
+    // ==================== GAME LOGIC ====================
+    function startGame(topic, mode) {
+      currentTopic = topic;
+      currentMode = mode;
+      currentLevel = 0;
+      score = 0;
+      selectedAnswer = null;
+      
+      const topicData = gameData[topic];
+      
+      document.getElementById('mission-title').textContent = topicData.title;
+      document.getElementById('script-text').textContent = `"${topicData.teacherScript}"`;
+      document.getElementById('current-mode-badge').textContent = mode === 'fun' ? 'FUN MODE' : 'EXAM MODE';
+      document.getElementById('current-mode-badge').className = `px-3 py-1 rounded-full text-sm font-bold ${mode === 'fun' ? 'bg-[#00ff88] text-[#0a1628]' : 'bg-[#3b82f6] text-white'}`;
+      
+      showScreen('game-screen');
+      loadLevel();
+    }
+    
+    function loadLevel() {
+      const topicData = gameData[currentTopic];
+      const levelData = topicData.levels[currentLevel];
+      const content = currentMode === 'fun' ? levelData.funContent : levelData.examContent;
+      
+      document.getElementById('level-title').textContent = levelData.title;
+      updateProgress();
+      
+      selectedAnswer = null;
+      document.getElementById('feedback-area').classList.add('hidden');
+      document.getElementById('check-answer-btn').classList.remove('hidden');
+      document.getElementById('next-level-btn').classList.add('hidden');
+      document.getElementById('retry-btn').classList.add('hidden');
+      
+      renderQuestion(levelData, content);
+    }
+    
+    function renderQuestion(levelData, content) {
+      const container = document.getElementById('question-container');
+      
+      let html = `<div class="animate-slide-up">`;
+      html += `<p class="text-[#e8f4f8]/70 mb-4">${levelData.instruction}</p>`;
+      
+      // Render premises if available
+      if (content.premise1) {
+        html += `<div class="bg-[#0a1628] rounded-lg p-4 mb-4 space-y-2">`;
+        html += `<p class="text-[#00ff88]">📌 Premis 1: ${content.premise1}</p>`;
+        if (content.premise2) html += `<p class="text-[#00ff88]">📌 Premis 2: ${content.premise2}</p>`;
+        if (content.premise3) html += `<p class="text-[#00ff88]">📌 Premis 3: ${content.premise3}</p>`;
+        if (content.statement) html += `<p class="text-yellow-400 mt-2">💬 Pernyataan: ${content.statement}</p>`;
+        html += `</div>`;
+      }
+      
+      // Render scenario if available
+      if (content.scenario) {
+        html += `<div class="bg-[#0a1628] rounded-lg p-4 mb-4">`;
+        html += `<p class="text-[#00ff88] whitespace-pre-line">📋 ${content.scenario}</p>`;
+        if (content.graphDescription) {
+          html += `<p class="text-[#e8f4f8]/60 text-sm mt-2 italic">${content.graphDescription}</p>`;
+        }
+        html += `</div>`;
+      }
+      
+      // Render matrix if available
+      if (content.matrix) {
+        html += `<div class="flex justify-center mb-4">`;
+        html += renderMatrix(content.matrix, 'A');
+        html += `</div>`;
+      }
+      
+      if (content.matrixA && content.matrixB) {
+        html += `<div class="flex flex-wrap justify-center items-center gap-4 mb-4">`;
+        html += renderMatrix(content.matrixA, 'A');
+        html += `<span class="text-2xl text-[#00ff88]">${content.operation}</span>`;
+        html += renderMatrix(content.matrixB, 'B');
+        html += `<span class="text-2xl text-[#00ff88]">=</span>`;
+        html += `<span class="text-2xl">?</span>`;
+        html += `</div>`;
+      }
+      
+      // Render graph for graph topic
+      if (content.graphData) {
+        html += renderGraph(content.graphData);
+      }
+      
+      if (content.segments) {
+        html += `<div class="bg-[#0a1628] rounded-lg p-4 mb-4">`;
+        html += `<p class="font-bold mb-2">📊 Maklumat Graf:</p>`;
+        content.segments.forEach(seg => {
+          html += `<p class="text-[#e8f4f8]/80">• ${seg.time}: ${seg.description}</p>`;
+        });
+        html += `</div>`;
+      }
+      
+      // Question
+      html += `<h3 class="text-xl font-bold mb-4 text-[#e8f4f8]">❓ ${content.question}</h3>`;
+      
+      // Hint for fun mode
+      if (currentMode === 'fun' && content.hint) {
+        html += `<div class="bg-[#3b82f6]/20 border border-[#3b82f6] rounded-lg p-3 mb-4">`;
+        html += `<p class="text-sm text-[#e8f4f8]/80">💡 <strong>Petunjuk:</strong> ${content.hint}</p>`;
+        html += `</div>`;
+      }
+      
+      // Options
+      html += `<div class="grid gap-3" id="options-container">`;
+      content.options.forEach((opt, idx) => {
+        html += `
+          <div class="option-card bg-[#1a2744] border-2 border-[#3b82f6]/50 rounded-lg p-4" data-option="${opt.id}" data-correct="${opt.correct}">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 flex items-center justify-center rounded-full bg-[#3b82f6]/30 font-bold">${opt.id}</span>
+              <span class="flex-1">${opt.text}</span>
+            </div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+      
+      html += `</div>`;
+      
+      container.innerHTML = html;
+      
+      // Add click handlers to options
+      document.querySelectorAll('.option-card').forEach(card => {
+        card.addEventListener('click', () => {
+          playSound('select');
+          document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+          card.classList.add('selected');
+          selectedAnswer = card.dataset.option;
+        });
+      });
+    }
+    
+    function renderMatrix(matrix, label) {
+      let html = `<div class="flex items-center gap-2">`;
+      html += `<span class="text-[#00ff88] font-bold">${label} =</span>`;
+      html += `<div class="border-l-2 border-r-2 border-[#00ff88] px-2">`;
+      matrix.forEach(row => {
+        html += `<div class="flex">`;
+        row.forEach(val => {
+          html += `<div class="matrix-cell">${val}</div>`;
+        });
+        html += `</div>`;
+      });
+      html += `</div></div>`;
+      return html;
+    }
+    
+    function renderGraph(graphData) {
+      const width = 300;
+      const height = 200;
+      const padding = 40;
+      
+      const maxTime = Math.max(...graphData.map(d => d.time));
+      const maxDistance = Math.max(...graphData.map(d => d.distance));
+      
+      const scaleX = (width - padding * 2) / maxTime;
+      const scaleY = (height - padding * 2) / maxDistance;
+      
+      let pathD = '';
+      graphData.forEach((point, i) => {
+        const x = padding + point.time * scaleX;
+        const y = height - padding - point.distance * scaleY;
+        pathD += (i === 0 ? 'M' : 'L') + `${x},${y} `;
+      });
+      
+      return `
+        <div class="graph-container flex justify-center mb-4">
+          <svg width="${width}" height="${height}" class="bg-[#0a1628] rounded-lg">
+            <!-- Grid lines -->
+            ${Array.from({length: 5}, (_, i) => {
+              const y = padding + i * (height - padding * 2) / 4;
+              return `<line x1="${padding}" y1="${y}" x2="${width - padding}" y2="${y}" stroke="#3b82f6" stroke-opacity="0.2"/>`;
+            }).join('')}
+            ${Array.from({length: 5}, (_, i) => {
+              const x = padding + i * (width - padding * 2) / 4;
+              return `<line x1="${x}" y1="${padding}" x2="${x}" y2="${height - padding}" stroke="#3b82f6" stroke-opacity="0.2"/>`;
+            }).join('')}
+            
+            <!-- Axes -->
+            <line x1="${padding}" y1="${height - padding}" x2="${width - padding}" y2="${height - padding}" stroke="#e8f4f8" stroke-width="2"/>
+            <line x1="${padding}" y1="${padding}" x2="${padding}" y2="${height - padding}" stroke="#e8f4f8" stroke-width="2"/>
+            
+            <!-- Path -->
+            <path d="${pathD}" fill="none" stroke="#00ff88" stroke-width="3"/>
+            
+            <!-- Points -->
+            ${graphData.map(point => {
+              const x = padding + point.time * scaleX;
+              const y = height - padding - point.distance * scaleY;
+              return `<circle cx="${x}" cy="${y}" r="5" fill="#00ff88"/>`;
+            }).join('')}
+            
+            <!-- Labels -->
+            <text x="${width / 2}" y="${height - 5}" text-anchor="middle" fill="#e8f4f8" font-size="12">Masa (s)</text>
+            <text x="12" y="${height / 2}" text-anchor="middle" fill="#e8f4f8" font-size="12" transform="rotate(-90, 12, ${height/2})">Jarak (m)</text>
+          </svg>
+        </div>
+      `;
+    }
+    
+    function checkAnswer() {
+      if (!selectedAnswer) {
+        showToast('Sila pilih jawapan!', 'error');
+        return;
+      }
+      
+      const selectedCard = document.querySelector(`.option-card[data-option="${selectedAnswer}"]`);
+      const isCorrect = selectedCard.dataset.correct === 'true';
+      
+      // Show visual feedback
+      document.querySelectorAll('.option-card').forEach(card => {
+        if (card.dataset.correct === 'true') {
+          card.classList.add('correct');
+        } else if (card.dataset.option === selectedAnswer && !isCorrect) {
+          card.classList.add('incorrect');
+          card.classList.add('animate-shake');
+        }
+      });
+      
+      // Play sound
+      playSound(isCorrect ? 'correct' : 'incorrect');
+      
+      // Update score
+      if (isCorrect) {
+        score += 25;
+      }
+      
+      // Show feedback
+      const feedbackArea = document.getElementById('feedback-area');
+      const content = currentMode === 'fun' ? gameData[currentTopic].levels[currentLevel].funContent : gameData[currentTopic].levels[currentLevel].examContent;
+      
+      feedbackArea.innerHTML = `
+        <div class="flex items-start gap-3 ${isCorrect ? 'text-[#00ff88]' : 'text-[#ff6b6b]'}">
+          <span class="text-3xl">${isCorrect ? '✅' : '❌'}</span>
+          <div>
+            <h4 class="font-bold text-lg mb-2">${isCorrect ? 'Betul! Syabas!' : 'Tidak tepat. Cuba lagi!'}</h4>
+            <p class="text-[#e8f4f8]/80">${content.explanation}</p>
+          </div>
+        </div>
+      `;
+      feedbackArea.classList.remove('hidden');
+      
+      // Update buttons
+      document.getElementById('check-answer-btn').classList.add('hidden');
+      
+      if (isCorrect) {
+        if (currentLevel < 3) {
+          document.getElementById('next-level-btn').classList.remove('hidden');
+        } else {
+          // Mission complete
+          setTimeout(() => showResults(), 1000);
+        }
+      } else {
+        document.getElementById('retry-btn').classList.remove('hidden');
+      }
+    }
+    
+    function nextLevel() {
+      currentLevel++;
+      loadLevel();
+    }
+    
+    function retryLevel() {
+      selectedAnswer = null;
+      document.querySelectorAll('.option-card').forEach(card => {
+        card.classList.remove('selected', 'correct', 'incorrect', 'animate-shake');
+      });
+      document.getElementById('feedback-area').classList.add('hidden');
+      document.getElementById('check-answer-btn').classList.remove('hidden');
+      document.getElementById('retry-btn').classList.add('hidden');
+    }
+    
+    async function showResults() {
+      const earnedStars = calculateStars(score);
+      
+      playSound('complete');
+      
+      document.getElementById('result-emoji').textContent = earnedStars >= 2 ? '🎉' : earnedStars >= 1 ? '👍' : '💪';
+      document.getElementById('result-title').textContent = earnedStars >= 2 ? 'MISI SELESAI!' : earnedStars >= 1 ? 'BAGUS!' : 'TERUSKAN USAHA!';
+      document.getElementById('result-message').textContent = earnedStars >= 2 
+        ? 'Tahniah! Anda telah menyelesaikan misi dengan cemerlang!' 
+        : earnedStars >= 1 
+          ? 'Anda telah menunjukkan kefahaman yang baik!' 
+          : 'Teruskan berlatih untuk meningkatkan prestasi!';
+      
+      document.getElementById('final-score').textContent = score;
+      document.getElementById('earned-stars').textContent = earnedStars;
+      
+      const starsHtml = [1, 2, 3].map(i => 
+        `<span class="text-4xl ${i <= earnedStars ? 'animate-star text-yellow-400' : 'text-gray-500'}" style="animation-delay: ${i * 0.1}s">${i <= earnedStars ? '⭐' : '☆'}</span>`
+      ).join('');
+      document.getElementById('result-stars').innerHTML = starsHtml;
+      
+      // Save progress
+      await saveProgress(currentTopic, earnedStars);
+      
+      showScreen('results-screen');
+    }
+    
+    // ==================== ELEMENT SDK ====================
+    function applyConfig(cfg) {
+      document.getElementById('main-title').textContent = cfg.app_title || defaultConfig.app_title;
+      document.getElementById('welcome-text').textContent = cfg.welcome_message || defaultConfig.welcome_message;
+      
+      document.documentElement.style.setProperty('--bg-primary', cfg.bg_color || defaultConfig.bg_color);
+      document.documentElement.style.setProperty('--bg-secondary', cfg.secondary_color || defaultConfig.secondary_color);
+      document.documentElement.style.setProperty('--accent-success', cfg.primary_color || defaultConfig.primary_color);
+      document.documentElement.style.setProperty('--text-primary', cfg.text_color || defaultConfig.text_color);
+    }
+    
+    // ==================== INITIALIZATION ====================
+    async function init() {
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (cfg) => {
+            config = { ...defaultConfig, ...cfg };
+            applyConfig(config);
+          },
+          mapToCapabilities: (cfg) => ({
+            recolorables: [
+              {
+                get: () => cfg.primary_color || defaultConfig.primary_color,
+                set: (v) => { cfg.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); }
+              },
+              {
+                get: () => cfg.secondary_color || defaultConfig.secondary_color,
+                set: (v) => { cfg.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); }
+              },
+              {
+                get: () => cfg.text_color || defaultConfig.text_color,
+                set: (v) => { cfg.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+              },
+              {
+                get: () => cfg.accent_color || defaultConfig.accent_color,
+                set: (v) => { cfg.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }
+              },
+              {
+                get: () => cfg.bg_color || defaultConfig.bg_color,
+                set: (v) => { cfg.bg_color = v; window.elementSdk.setConfig({ bg_color: v }); }
+              }
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (cfg) => new Map([
+            ["app_title", cfg.app_title || defaultConfig.app_title],
+            ["welcome_message", cfg.welcome_message || defaultConfig.welcome_message]
+          ])
+        });
+      }
+      
+      // Initialize Data SDK
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (result.isError) {
+          console.error('Failed to initialize Data SDK');
+        }
+      }
+      
+      // Apply initial config
+      applyConfig(config);
+      
+      // Hide loading screen
+      setTimeout(() => {
+        document.getElementById('loading-screen').classList.add('hidden');
+        showScreen('main-menu');
+      }, 1000);
+      
+      // Event Listeners
+      document.getElementById('save-name-btn').addEventListener('click', () => {
+        const nameInput = document.getElementById('player-name-input');
+        const name = nameInput.value.trim();
+        if (name) {
+          playSound('welcome');
+          currentPlayer = name;
+          updatePlayerStats();
+          updateHistoryList();
+          updateMissionStars();
+          showToast(`Selamat datang, ${name}!`, 'success');
+          document.getElementById('name-input-section').classList.add('hidden');
+        } else {
+          playSound('incorrect');
+          showToast('Sila masukkan nama anda!', 'error');
+        }
+      });
+      
+      document.getElementById('fun-mode-btn').addEventListener('click', () => {
+        playSound('mode');
+        currentMode = 'fun';
+        document.getElementById('fun-mode-btn').classList.add('neon-border');
+        document.getElementById('exam-mode-btn').classList.remove('neon-border');
+        showToast('🎮 Fun Mode dipilih!', 'success');
+      });
+      
+      document.getElementById('exam-mode-btn').addEventListener('click', () => {
+        playSound('mode');
+        currentMode = 'exam';
+        document.getElementById('exam-mode-btn').classList.add('neon-border');
+        document.getElementById('fun-mode-btn').classList.remove('neon-border');
+        showToast('📝 Exam Mode dipilih!', 'success');
+      });
+      
+      document.querySelectorAll('.mission-card').forEach(card => {
+        card.addEventListener('click', () => {
+          if (!currentPlayer) {
+            playSound('incorrect');
+            showToast('Sila masukkan nama anda terlebih dahulu!', 'error');
+            return;
+          }
+          playSound('mission');
+          const topic = card.dataset.topic;
+          startGame(topic, currentMode);
+        });
+      });
+      
+      document.getElementById('back-to-menu').addEventListener('click', () => {
+        playSound('back');
+        showScreen('main-menu');
+      });
+      
+      document.getElementById('check-answer-btn').addEventListener('click', () => {
+        playSound('click');
+        checkAnswer();
+      });
+      
+      document.getElementById('next-level-btn').addEventListener('click', () => {
+        playSound('next');
+        nextLevel();
+      });
+      
+      document.getElementById('retry-btn').addEventListener('click', () => {
+        playSound('click');
+        retryLevel();
+      });
+      
+      document.getElementById('play-again-btn').addEventListener('click', () => {
+        playSound('mission');
+        startGame(currentTopic, currentMode);
+      });
+      
+      document.getElementById('return-menu-btn').addEventListener('click', () => {
+        playSound('back');
+        showScreen('main-menu');
+      });
+    }
+    
+    // Start the application
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c1fd800b01c8e0c',t:'MTc2OTA5MzIxNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
